@@ -14,8 +14,14 @@ const app = useWorkspace()
 const query = ref('')
 const group = ref('')
 const edited = ref<Item>()
-const editable = computed(() => app.state.role === 'operator')
+const editable = computed(() => app.role === 'operator')
 const visible = computed(() => matchingRecords(app.state.items, query.value, group.value))
+function persist(item: Item) {
+  return workspace.save(item, app.role)
+}
+function erase(id: string) {
+  return workspace.remove(id, app.role)
+}
 </script>
 
 <template>
@@ -33,6 +39,6 @@ const visible = computed(() => matchingRecords(app.state.items, query.value, gro
       </div>
       <RecordTable :items="visible" :fields="fields" :editable="editable" @edit="edited = $event" />
     </section>
-    <RecordEditor v-if="edited && editable" :source="edited" :on-save="workspace.save" :on-remove="workspace.remove" @close="edited = undefined" />
+    <RecordEditor v-if="edited && editable" :source="edited" :on-save="persist" :on-remove="erase" @close="edited = undefined" />
   </main>
 </template>

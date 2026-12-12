@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import type { Role } from './core/types'
 import { meta, roles, routes } from './core/workspace'
-import { useWorkspace, workspace } from './store'
+import { useWorkspace } from './store'
+import type { Role } from './core/types'
 
 const app = useWorkspace()
-const error = ref('')
 function updateRole(event: Event) {
-  error.value = workspace.role((event.target as HTMLSelectElement).value as Role)
+  app.setRole((event.target as HTMLSelectElement).value as Role)
 }
 </script>
 
@@ -16,11 +14,14 @@ function updateRole(event: Event) {
     <header class="masthead">
       <RouterLink class="brand" to="/"><span class="brand-mark" aria-hidden="true">{{ meta.brand.slice(0, 1) }}</span>{{ meta.brand }}</RouterLink>
       <nav aria-label="业务模块"><RouterLink v-for="(path, index) in routes" :key="path" :to="path">{{ meta.modules[index] }}</RouterLink></nav>
-      <label class="switch-role">演示身份<select :value="app.state.role" @change="updateRole">
+      <label class="switch-role">演示身份<select :value="app.role" @change="updateRole">
         <option v-for="item in roles" :key="item.value" :value="item.value">{{ item.label }}</option>
       </select></label>
     </header>
-    <p v-if="error" class="feedback" role="alert">{{ error }}</p>
+    <p v-if="app.syncNotice" class="feedback sync-banner" role="status">
+      另一标签页的保存已同步到本页（演算、签发与复测均未丢失）。
+      <AppButton class="small-button" @click="app.dismissNotice()">知道了</AppButton>
+    </p>
     <RouterView />
   </div>
 </template>

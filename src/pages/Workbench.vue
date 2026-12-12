@@ -24,7 +24,7 @@ function toggle(id: string) {
 }
 function submit() {
   const selected = app.state.items.filter(item => !excluded.value.includes(item.id)).map(item => item.id)
-  error.value = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
+  error.value = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected, app.role)
 }
 </script>
 
@@ -41,7 +41,7 @@ function submit() {
         <fieldset class="checklist"><legend>输入记录</legend>
           <label v-for="item in app.state.items" :key="item.id"><input type="checkbox" :checked="!excluded.includes(item.id)" @change="toggle(item.id)" />{{ item.name }}</label>
         </fieldset>
-        <div class="actions"><AppButton primary type="submit" :disabled="app.state.role === 'reader'">{{ meta.action }}</AppButton>
+        <div class="actions"><AppButton primary type="submit" :disabled="app.role === 'reader'">{{ meta.action }}</AppButton>
           <RouterLink v-if="app.state.runs.length >= 2" class="app-link" to="/compare">{{ meta.modules[4] }}</RouterLink>
           <RouterLink v-if="run" class="app-link" to="/handoff">转到{{ meta.modules[3] }}</RouterLink>
         </div>

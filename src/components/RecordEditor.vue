@@ -29,6 +29,7 @@ function finish(message: string) {
       <form class="form-grid" novalidate @submit.prevent="finish(onSave(item))">
         <label class="field"><span>记录名称</span><input v-model="item.name" /></label>
         <label class="field"><span>记录分组</span><input v-model="item.group" /></label>
+        <label class="field"><span>底版编号<small>同编号即共用一张底版</small></span><input v-model="item.plateId" placeholder="如 P-FB" /></label>
         <div class="form-grid compact"><FieldInput v-for="field in fields" :key="field.key" :field="field"
           :value="item.values[field.key] ?? ''" @change="item.values[field.key] = $event" /></div>
         <label class="field"><span>备注</span><textarea v-model="item.note" rows="2" /></label>

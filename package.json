@@ -22,7 +22,9 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --import ./tests/helpers/register.mjs --test tests/*.test.ts",
+    "replay": "node --experimental-strip-types --import ./tests/helpers/register.mjs tests/scenario-replay.ts"
   },
   "engines": {
     "node": "22.23.4"
